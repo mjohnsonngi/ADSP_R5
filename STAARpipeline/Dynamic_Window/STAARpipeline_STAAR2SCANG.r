@@ -1,0 +1,30 @@
+###########################################################
+# fit SCANG-STAAR null model
+# Xihao Li, Zilin Li
+# Initiate date: 11/04/2021
+# Current date: 03/10/2022
+###########################################################
+rm(list=ls())
+gc()
+
+## load required packages
+library(STAAR)
+library(SCANG)
+library(STAARpipeline)
+
+###########################################################
+#           User Input
+###########################################################
+staar_nullmodel_path <- "/path/to/Null_Model.Rdata"
+scang_staar_nullmodel_path <- "/path/to/Dynamic_Window/Null_Model_SCANG.Rdata"
+
+###########################################################
+#           Main Function 
+###########################################################
+## load STAAR null model
+obj_nullmodel <- get(load(staar_nullmodel_path))
+
+obj_nullmodel_SCANG_STAAR <- staar2scang_nullmodel(obj_nullmodel)
+
+save(obj_nullmodel_SCANG_STAAR,file=scang_staar_nullmodel_path)
+

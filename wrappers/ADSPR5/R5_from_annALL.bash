@@ -1,9 +1,9 @@
 #!/bin/bash
 ## Set up variables for specific users. These should be all that's needed to change user
-export COMPUTE_USER=cruchagac
-export SCRATCH_USER=cruchagac
-export STORAGE_USER=cruchagac
-export REF_DIR="/scratch1/fs1/cruchagac/WXSref"
+export COMPUTE_USER=USER
+export SCRATCH_USER=USER
+export STORAGE_USER=USER
+export REF_DIR="/path/to/ref"
 
 ## 0. Set up for job submission 
 # 0.1 Make expected directories in case they are missing

@@ -1,9 +1,9 @@
 #!/bin/bash
 ## Set up variables for specific users. These should be all that's needed to change user
-export COMPUTE_USER=cruchagac
-export SCRATCH_USER=cruchagac
-export STORAGE_USER=cruchagac
-export REF_DIR="/scratch1/fs1/cruchagac/WXSref"
+export COMPUTE_USER=USER
+export SCRATCH_USER=USER
+export STORAGE_USER=USER
+export REF_DIR="/path/to/ref"
 
 ## Touch the references so that compute1 doesn't remove them
 find $REF_DIR -true -exec touch '{}' \;
