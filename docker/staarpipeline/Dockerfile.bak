@@ -1,0 +1,28 @@
+FROM zilinli/staarpipeline:0.9.7
+
+ENV LANG=C.UTF-8
+ENV LC_ALL=C.UTF-8
+ENV DEBIAN_FRONTEND=noninteractive
+	
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    cmake \
+    libnlopt-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN R -e "install.packages(c('carData', 'abind', 'Formula', 'scales', 'quantreg'), repos='https://cloud.r-project.org', dependencies=NA)"
+
+RUN R -e "install.packages('https://cran.r-project.org/src/contrib/Archive/Rcpp/Rcpp_1.0.7.tar.gz', repos=NULL, type='source')"
+
+RUN R -e "install.packages('https://cran.r-project.org/src/contrib/Archive/RcppEigen/RcppEigen_0.3.3.9.1.tar.gz', repos=NULL, type='source')"
+
+RUN R -e "install.packages('https://cran.r-project.org/src/contrib/Archive/nloptr/nloptr_1.2.2.2.tar.gz', repos=NULL, type='source')"
+
+RUN R -e "install.packages('https://cran.r-project.org/src/contrib/Archive/lme4/lme4_1.1-26.tar.gz', repos=NULL, type='source', dependencies=TRUE)"
+
+RUN R -e "install.packages('https://cran.r-project.org/src/contrib/Archive/pbkrtest/pbkrtest_0.4-8.tar.gz', repos=NULL, type='source', dependencies=TRUE)"
+
+RUN R -e "install.packages('https://cran.r-project.org/src/contrib/Archive/car/car_3.0-10.tar.gz', repos=NULL, type='source', dependencies=NA)" \
+	&& R -e "library(car); packageVersion('car')"
+
+CMD ["/usr/bin/env bash"]
